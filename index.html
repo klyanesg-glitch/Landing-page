@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Paste | Tu Rutina de Belleza Consciente ✨🫧</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Comfortaa:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4a2c6a; /* Morado patel y sofisticado */
+            --accent: #ff75a0; /* Rosa pastel vibrante */
+            --glass-bg: rgba(255, 255, 255, 0.2);
+            --border: rgba(255, 255, 255, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Comfortaa', cursive; 
+            font-weight: 300;
+            color: var(--primary); 
+            overflow-x: hidden; 
+            background-color: #fff;
+            line-height: 1.8;
+        }
+
+        #rainbow-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -3;
+            opacity: 0.55;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffd1ff, #c2e9fb);
+            transition: filter 1.2s ease-in-out;
+        }
+
+       #magic-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2; 
+            pointer-events: none;
+        }
+
+        .main-nav {
+            position: fixed;
+            top: 30px; left: 30px;
+            z-index: 100;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1, h2, h3 { font-family: 'Kaushan Script', cursive; font-weight: 400; }
+
+        h1 { 
+            font-size: clamp(3.5rem, 10vw, 6rem); 
+            background: linear-gradient(135deg, #4a2c6a, #ff75a0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        h2 { font-size: clamp(2.5rem, 7vw, 4rem); color: var(--accent); margin-bottom: 40px; }
+        
+        p { max-width: 750px; margin: 0 auto; font-size: 1.1rem; font-weight: 600; color: #5a4a75; }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border-radius: 60px;
+            padding: 80px 40px;
+            border: 1px solid var(--border);
+            max-width: 1100px; width: 100%; margin: 40px auto;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.03);
+        }
+
+        /* --- CIENCIA HORIZONTAL CENTRADA --- */
+        .science-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .science-horizontal {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .science-item {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 40px 25px;
+            border-radius: 40px;
+            border: 1px solid white;
+            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Animación Hover en items científicos (MANTENEMOS ESTA PORQUE ES TODO EL BLOQUE) */
+        .science-item:hover { 
+            transform: translateY(-20px) rotate(-1deg); 
+            background: rgba(255,255,255,0.7);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .science-item img { 
+            width: 100%; 
+            height: 230px; 
+            object-fit: cover; 
+            border-radius: 30px; 
+            margin-bottom: 30px;
+        }
+
+        .science-item h3 { font-size: 2.2rem; color: var(--primary); margin-bottom: 10px; }
+
+        /* Estilo para las imágenes que SÍ deben animarse en hover (MODIFICADO) */
+        .img-animated-hover {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        /* Animación Hover en imágenes sueltas (MODIFICADO) */
+        .img-animated-hover:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1.5s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .floating { animation: float 12s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(1deg); } }
+
+        .btn-cta {
+            background: var(--primary); color: white;
+            padding: 18px 50px; border-radius: 100px;
+            text-decoration: none; font-family: 'Kaushan Script', cursive;
+            font-size: 1.8rem; display: inline-block; margin-top: 50px;
+            transition: 0.5s;
+        }
+        
+        .btn-cta:hover { transform: scale(1.05) translateY(-5px); background: var(--accent); }
+        
+        img { filter: drop-shadow(0 20px 40px rgba(0,0,0,0.08)); }
+    </style>
+</head>
+<body>
+
+    <div id="rainbow-bg"></div>
+    <canvas id="magic-canvas"></canvas>
+
+    <nav class="main-nav">
+        <img src="hero.png" alt="Mood Paste Luxe" width="140">
+    </nav>
+
+    <main>
+        <section>
+            <div class="reveal active">
+                <p style="text-transform: uppercase; letter-spacing: 3px; font-weight: 600; font-size: 0.8rem; margin-bottom: 20px;">The New Beauty Essential</p>
+                <h1>Ilumina tu Rutina.</h1>
+                <p>Más que higiene, es el cuidado de tu brillo interior. Eleva tu rutina diaria con neuro-cosmética botánica de lujo.</p>
+                <div class="floating" style="margin-top: 70px;">
+                    <img src="img1.png" alt="Mood Paste Femme" width="500">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="glass-card reveal">
+                <h2>Cuidado que se Siente</h2>
+                <div style="display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; margin-top: 30px;">
+                    <div style="max-width: 250px;"><h3>Aura Energy</h3><p style="font-size: 1rem;">Terpenos que equilibran tu energía y humor.</p></div>
+                    <div style="max-width: 250px;"><h3>Radiant Glow</h3><p style="font-size: 1rem;">Blanqueamiento biocompatible para un brillo natural.</p></div>
+                    <div style="max-width: 250px;"><h3>Pure Luxe</h3><p style="font-size: 1rem;">Packaging sustentable que decora tu espacio.</p></div>
+                </div>
+                <div class="img-animated-hover" style="margin-top: 60px;">
+                    <img src="producto.png" width="450">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="reveal">
+                <h2>El Espectro de tu Ánimo</h2>
+                <p style="margin-bottom: 60px;">Sintoniza con tu intención diaria a través del color y la frecuencia botánica.</p>
+                <img src="img5.png" alt="Mood palette selection" width="800" style="border-radius: 40px;" class="img-animated-hover">
+            </div>
+        </section>
+
+        <section>
+            <div class="reveal" style="width: 100%;">
+                <h2>La Ciencia del Bienestar</h2>
+                <div class="science-container">
+                    <div class="science-horizontal">
+                        <div class="science-item">
+                            <img src="img6.png" alt="Intuitive Sensor">
+                            <h3>Bio-Intuición</h3>
+                            <p style="font-size: 0.95rem;">Sensores que conectan con tu pH para recomendarte la esencia ideal hoy.</p>
+                        </div>
+                        <div class="science-item">
+                            <img src="img7.png" alt="Color Fusion">
+                            <h3>Glow Fusion</h3>
+                            <p style="font-size: 0.95rem;">Fórmula adaptativa que transforma su color mientras activa el blanqueado.</p>
+                        </div>
+                        <div class="science-item">
+                            <img src="paquete.png" alt="Premium Design">
+                            <h3>Chic Design</h3>
+                            <p style="font-size: 0.95rem;">Un accesorio de diseño pensado para el tocador de la mujer moderna.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="glass-card reveal" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 70px;">
+                <img src="img4.png" alt="App Selfcare" width="480" class="img-animated-hover">
+                <div style="flex: 1; min-width: 300px; text-align: left;">
+                    <h2 style="text-align: left; margin-bottom: 20px;">Tu Coach de Brillo</h2>
+                    <p>Sigue tu progreso de bienestar y personaliza tu rutina dental desde tu smartphone.</p>
+                    <a href="#" class="btn-cta" style="font-size: 1.5rem;">Descubrir App</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="reveal">
+                <h2>Empieza tu Nueva Rutina</h2>
+                <div style="display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-top: 50px;">
+                    <img src="img9.png" width="400" style="border-radius: 30px;" class="img-animated-hover">
+                    <img src="img2.png" width="400" style="border-radius: 30px;" class="img-animated-hover">
+                </div>
+                <a href="#" class="btn-cta" style="background: var(--accent);">Adquirir mi Kit</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('magic-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const colors = ['#ffffff', '#fff0f5', '#e6e6fa', '#ffb6c1'];
+
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+
+        class Sparkle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.15; this.speedY = (Math.random() - 0.5) * 0.15;
+                this.opacity = Math.random() * 0.4;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color; ctx.globalAlpha = this.opacity; ctx.shadowBlur = 10; ctx.shadowColor = "white"; ctx.fill();
+            }
+        }
+
+        function init() { resize(); for (let i = 0; i < 100; i++) particles.push(new Sparkle()); }
+        function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
+
+        window.addEventListener('scroll', () => {
+            const scroll = window.scrollY / (document.body.offsetHeight - window.innerHeight) * 120;
+            document.getElementById('rainbow-bg').style.filter = `hue-rotate(${scroll}deg) saturate(0.7) brightness(1.1)`;
+            document.querySelectorAll(".reveal").forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add("active"); });
+        });
+
+        window.addEventListener('resize', resize);
+        init(); animate();
+    </script>
+</body>
+</html>
